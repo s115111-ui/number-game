@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猜數字遊戲</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      text-align:center;
+      background:#222;
+      color:white;
+      margin-top:100px;
+    }
+
+    input{
+      padding:10px;
+      font-size:20px;
+      width:100px;
+      text-align:center;
+    }
+
+    button{
+      padding:10px 20px;
+      font-size:18px;
+      margin-left:10px;
+      cursor:pointer;
+    }
+
+    #result{
+      margin-top:30px;
+      font-size:28px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎮 猜數字遊戲</h1>
+
+<p>請猜 1 ~ 100 的數字</p>
+
+<input type="number" id="guess">
+
+<button onclick="checkGuess()">猜！</button>
+
+<div id="result"></div>
+
+<script>
+
+let answer = Math.floor(Math.random() * 100) + 1;
+
+function checkGuess(){
+
+  let guess = Number(document.getElementById("guess").value);
+  let result = document.getElementById("result");
+
+  if(guess > answer){
+    result.innerHTML = "📈 太大了！";
+  }
+  else if(guess < answer){
+    result.innerHTML = "📉 太小了！";
+  }
+  else{
+    result.innerHTML = "🎉 猜對了！";
+  }
+}
+
+</script>
+
+</body>
+</html>
